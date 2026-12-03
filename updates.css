@@ -264,3 +264,7 @@ summary span {
   background: #171717;
   color: #ffffff;
 }
+/* December 2026 client revision: softer green identity and smaller portrait */
+:root{--ink:#245c45;--cream:#f8fbf5;--paper:#fffefa;--sage:#dfeeda;--sand:#e9f1df;--clay:#4f9a63;--line:rgba(36,92,69,.18);--muted:#527363}
+.notice{background:#5b9d69;color:#fff}.nav-button,.button-primary{background:#3d8a56}.button-secondary{background:#edf6e8;color:#245c45}.hero-art{height:440px;width:440px;justify-self:end}.hero-art img{border-radius:50%;object-position:center 30%}.hero-badge{background:#d6ead0;color:#245c45}.format-card.featured{background:#4d9360;border-color:#4d9360}.contact,.mobile-cta{background:#3d7650}.mobile-cta a{background:#6bab70}.section-kicker,.format-card .card-label{color:#3d8a56}.format-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:850px){.hero-art{width:min(300px,82vw);height:min(300px,82vw);justify-self:center}.format-grid{grid-template-columns:1fr}}
