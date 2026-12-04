@@ -1,0 +1,281 @@
+.service-accordions {
+  margin-top: 58px;
+  border-top: 1px solid var(--line);
+}
+
+.service-accordions details {
+  padding: 23px 0;
+}
+
+.service-accordions summary {
+  font: 500 28px/1.2 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.accordion-copy {
+  max-width: 860px;
+  padding: 8px 48px 2px 0;
+}
+
+.accordion-copy p,
+.accordion-copy li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #496259;
+}
+
+.accordion-copy ul,
+.accordion-copy ol {
+  margin: 16px 0 0;
+  padding-left: 22px;
+}
+
+.accordion-copy li {
+  margin: 8px 0;
+}
+
+.accordion-copy .disclaimer {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.format-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 860px;
+}
+
+.format-card.featured {
+  transform: none;
+}
+
+.package-choice {
+  cursor: pointer;
+}
+
+.consultation-choice-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
+
+.consultation-choice-page .container {
+  max-width: 820px;
+}
+
+.consultation-choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 34px 0;
+}
+
+.consultation-choice-buttons .button {
+  min-width: 270px;
+}
+
+.certificate-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.certificate-gallery a {
+  display: block;
+  background: #fff;
+}
+
+.certificate-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.hero-credentials {
+  max-width: 650px;
+  margin: 0 0 28px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.hero-title {
+  margin: 0 0 26px;
+  font-size: clamp(43px, 5vw, 68px);
+}
+
+.hero-education {
+  max-width: 680px;
+  margin: 0;
+  padding-left: 20px;
+  color: #3c564d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hero-education li + li {
+  margin-top: 9px;
+}
+
+@media (max-width: 850px) {
+  .service-accordions {
+    margin-top: 38px;
+  }
+
+  .service-accordions summary {
+    font-size: 24px;
+  }
+
+  .accordion-copy {
+    padding-right: 0;
+  }
+
+  .hero-credentials {
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+
+  .certificate-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Временный нейтральный вариант для согласования структуры и текста. */
+:root {
+  --ink: #171717;
+  --cream: #ffffff;
+  --paper: #ffffff;
+  --sage: #f5f5f5;
+  --sand: #ededed;
+  --clay: #555555;
+  --line: #d0d0d0;
+  --muted: #5c5c5c;
+}
+
+body,
+.approach,
+.formats,
+.faq,
+.credentials {
+  background: #ffffff;
+  color: #171717;
+}
+
+.notice,
+.contact,
+.mobile-cta {
+  background: #171717;
+}
+
+.requests,
+.legal {
+  background: #f5f5f5;
+}
+
+.section-kicker,
+.card-label,
+.approach-grid span,
+.request-icon,
+summary span {
+  color: #555555;
+}
+
+.nav-button,
+.button-primary,
+.format-card.featured {
+  background: #171717;
+  border-color: #171717;
+  color: #ffffff;
+}
+
+.button-secondary {
+  background: #ffffff;
+  border: 1px solid #171717;
+  color: #171717;
+}
+
+.credentials-grid img,
+.certificate-gallery img {
+  filter: grayscale(1);
+}
+
+.hero-badge {
+  background: #ededed;
+}
+
+.hero-credentials,
+.hero-education,
+.lead,
+.section-intro,
+.accordion-copy p,
+.accordion-copy li,
+.format-card > p:not(.price):not(.card-label),
+.legal-copy p,
+.credentials-grid li,
+.contact > div > div > p:not(.eyebrow) {
+  color: #404040;
+}
+
+.service-accordions details {
+  background: #fafafa;
+  border: 1px solid #d0d0d0;
+  margin-top: 10px;
+  padding: 0;
+}
+
+.service-accordions summary {
+  min-height: 68px;
+  align-items: center;
+  padding: 17px 22px;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.service-accordions details[open] summary {
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.service-accordions .accordion-copy {
+  padding: 16px 22px 20px;
+}
+
+.format-card,
+.format-card.featured {
+  background: #ffffff;
+  color: #171717;
+  border-color: #171717;
+}
+
+.format-card.featured > p:not(.price):not(.card-label),
+.format-card.featured li {
+  color: #404040;
+  border-color: #d0d0d0;
+}
+
+.format-card.featured .card-label {
+  color: #555555;
+}
+
+.format-card.featured .button-secondary {
+  background: #171717;
+  color: #ffffff;
+}
+/* December 2026 client revision: softer green identity and smaller portrait */
+:root{--ink:#245c45;--cream:#f8fbf5;--paper:#fffefa;--sage:#dfeeda;--sand:#e9f1df;--clay:#4f9a63;--line:rgba(36,92,69,.18);--muted:#527363}
+.notice{background:#5b9d69;color:#fff}.nav-button,.button-primary{background:#3d8a56}.button-secondary{background:#edf6e8;color:#245c45}.hero-art{height:440px;width:440px;justify-self:end}.hero-art img{border-radius:50%;object-position:center 30%}.hero-badge{background:#d6ead0;color:#245c45}.format-card.featured{background:#4d9360;border-color:#4d9360}.contact,.mobile-cta{background:#3d7650}.mobile-cta a{background:#6bab70}.section-kicker,.format-card .card-label{color:#3d8a56}.format-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:850px){.hero-art{width:min(300px,82vw);height:min(300px,82vw);justify-self:center}.format-grid{grid-template-columns:1fr}}
+.credentials-subheading{margin-top:42px;display:flex;align-items:baseline;gap:18px}.credentials-subheading h3{margin:0;color:var(--ink)}.credentials-subheading p{margin:0;color:var(--muted);font-size:14px}@media(max-width:650px){.credentials-subheading{display:block;margin-top:28px}.credentials-subheading p{margin-top:6px}}
+/* Packages: alternating client-requested cards and vivid action links */
+.format-grid .format-card:nth-child(1),.format-grid .format-card:nth-child(3){background:#fffefa;color:#245c45;border-color:rgba(61,138,86,.3)}
+.format-grid .format-card:nth-child(2){background:#3d8a56;color:#fff;border-color:#3d8a56}
+.format-grid .format-card:nth-child(2)>p:not(.price):not(.card-label){color:#edf7eb}
+.format-grid .format-card:nth-child(2) li{border-color:rgba(255,255,255,.28)}
+.format-grid .format-card:nth-child(2) .card-label{color:#d8f1d7}
+.format-grid .package-choice,.consultation-choice-buttons .button-primary{background:#55ad63!important;color:#fff!important;border:0}
+.format-grid .package-choice:hover,.consultation-choice-buttons .button-primary:hover{background:#2f8e48!important}
+/* Dense certificate/diploma grid, matching the supplied reference */
+.credentials .document-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}.credentials .document-grid a{aspect-ratio:1/1;background:#f4f4ee;border:1px solid rgba(36,92,69,.15);overflow:hidden}.credentials .document-grid img{height:100%;object-fit:cover;transition:transform .2s ease}.credentials .document-grid a:hover img{transform:scale(1.035)}.certificates-heading{margin-top:60px}@media(max-width:850px){.credentials .document-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.certificates-heading{margin-top:42px}}@media(max-width:460px){.credentials .document-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
