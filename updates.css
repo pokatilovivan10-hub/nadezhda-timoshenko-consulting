@@ -270,11 +270,10 @@ summary span {
 @media(max-width:850px){.hero-art{width:min(300px,82vw);height:min(300px,82vw);justify-self:center}.format-grid{grid-template-columns:1fr}}
 .credentials-subheading{margin-top:42px;display:flex;align-items:baseline;gap:18px}.credentials-subheading h3{margin:0;color:var(--ink)}.credentials-subheading p{margin:0;color:var(--muted);font-size:14px}@media(max-width:650px){.credentials-subheading{display:block;margin-top:28px}.credentials-subheading p{margin-top:6px}}
 /* Packages: alternating client-requested cards and vivid action links */
-.format-grid .format-card:nth-child(1),.format-grid .format-card:nth-child(3){background:#fffefa;color:#245c45;border-color:rgba(61,138,86,.3)}
-.format-grid .format-card:nth-child(2){background:#3d8a56;color:#fff;border-color:#3d8a56}
-.format-grid .format-card:nth-child(2)>p:not(.price):not(.card-label){color:#edf7eb}
-.format-grid .format-card:nth-child(2) li{border-color:rgba(255,255,255,.28)}
-.format-grid .format-card:nth-child(2) .card-label{color:#d8f1d7}
+.format-grid .format-card,.format-grid .format-card.featured{background:#e5f0e1;color:#245c45;border-color:rgba(61,138,86,.30);transform:none}
+.format-grid .format-card>p:not(.price):not(.card-label),.format-grid .format-card.featured>p:not(.price):not(.card-label){color:#456d55}
+.format-grid .format-card li,.format-grid .format-card.featured li{border-color:rgba(61,138,86,.22)}
+.format-grid .format-card .card-label,.format-grid .format-card.featured .card-label{color:#3d8a56}
 .format-grid .package-choice,.consultation-choice-buttons .button-primary{background:#55ad63!important;color:#fff!important;border:0}
 .format-grid .package-choice:hover,.consultation-choice-buttons .button-primary:hover{background:#2f8e48!important}
 /* Dense certificate/diploma grid, matching the supplied reference */
