@@ -282,3 +282,17 @@ summary span {
 /* Contacts and compact document gallery — December 2026 revision */
 .footer-main{display:grid;gap:4px}.footer-contacts{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.footer-contact{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;text-decoration:none;line-height:1.25}.footer-contact:hover{text-decoration:underline}.footer-contact-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:#397d57}.footer-contact-icon svg{width:18px;height:18px;fill:currentColor}.footer-max-icon{border-radius:5px;overflow:hidden;background:#f1f7f3}.footer-max-icon img{display:block;width:20px;height:20px}.footer-links a{color:var(--ink)}
 @media(max-width:460px){.credentials .document-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.footer-contacts{gap:12px}.footer{padding-bottom:94px}}
+
+/* Compact pastel lead form — December 2026 */
+.lead-form{padding:24px;background:#e7efe3;border:1px solid rgba(23,61,53,.16)}
+.lead-form label,.lead-form .consent-check{color:#173d35}
+.lead-form input,.lead-form select{background:#fffdf9;border-color:rgba(23,61,53,.34);color:#173d35}
+.lead-form input::placeholder{color:#60756e}
+.lead-form select option{color:#173d35}
+.lead-form .button-primary{background:#173d35;color:#fff}
+.lead-form .form-note{color:#496259}
+.lead-form .form-note a{color:#173d35}
+.lead-form .form-status{color:#496259}
+.footer-max-icon{background:#397d57;-webkit-mask:url("assets/icons/max-messenger.svg") center/contain no-repeat;mask:url("assets/icons/max-messenger.svg") center/contain no-repeat}
+.footer-max-icon img{display:none}
+@media(max-width:850px){.lead-form{padding:18px}}

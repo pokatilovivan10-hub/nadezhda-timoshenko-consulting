@@ -530,43 +530,22 @@
           </div>
           <form class="lead-form" data-lead-form>
             <label
-              >Ваше имя<input
+              >Имя<input
                 name="name"
                 type="text"
                 autocomplete="name"
                 placeholder="Как к вам обращаться"
                 required /></label
             ><label
-              >Телефон или Telegram<input
-                name="contact"
-                type="text"
+              >Телефон<input
+                name="phone"
+                type="tel"
                 autocomplete="tel"
-                placeholder="Чтобы согласовать время"
+                placeholder="Введите номер телефона"
                 required /></label
             ><label
-              >Что хотите обсудить?<select name="request">
-                <option value="">Выберите запрос</option>
-                <option>1 консультация — 7 800 ₽</option>
-                <option>2 консультации — 15 800 ₽</option>
-                <option>4 консультации с сопровождением — 22 800 ₽</option>
-                <option>Питание и вес</option>
-                <option>Усталость и энергия</option>
-                <option>Анализы и чек-ап</option>
-                <option>Стресс и сон</option>
-                <option>Другое</option>
-              </select></label
-            ><label
-              >Предпочтительная дата<input
-                name="preferred-date"
-                type="date" /></label
-            ><label
-              >Предпочтительное время<input
-                name="preferred-time"
-                type="time" /></label
-            ><label
-              >Канал связи<select name="communication-channel">
-                <option value="">Выберите канал</option>
-                <option>Яндекс Телемост</option>
+              >Канал связи<select name="communication-channel" required>
+                <option value="" selected disabled>Выберите канал</option>
                 <option>Max</option>
                 <option>Telegram</option>
               </select></label
