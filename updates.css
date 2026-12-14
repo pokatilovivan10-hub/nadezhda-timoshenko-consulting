@@ -296,3 +296,27 @@ summary span {
 .footer-max-icon{background:#397d57;-webkit-mask:url("assets/icons/max-messenger.svg") center/contain no-repeat;mask:url("assets/icons/max-messenger.svg") center/contain no-repeat}
 .footer-max-icon img{display:none}
 @media(max-width:850px){.lead-form{padding:18px}}
+
+/* 14 Dec: restore a compact first screen and readable legal consent */
+@media (min-width: 851px) {
+  .hero {
+    min-height: 480px;
+    padding: 24px 0 42px;
+  }
+
+  .hero-art {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+.lead-form .consent-check {
+  color: #173d35 !important;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lead-form .consent-check a {
+  color: #173d35;
+  text-decoration-color: rgba(23, 61, 53, 0.6);
+}
