@@ -305,3 +305,6 @@ body,
 .credentials { color: var(--ink); }
 
 .hero-title { font-size: clamp(42px, 5vw, 67px); }
+
+/* Contact block: restore readable body copy on the green background */
+.contact > div > div > p:not(.eyebrow) { color: #eef7eb; }
