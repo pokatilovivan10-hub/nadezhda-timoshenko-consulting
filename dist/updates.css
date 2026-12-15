@@ -293,3 +293,15 @@ summary span {
 .footer-max-icon{background:#397d57;-webkit-mask:url("assets/icons/max-messenger.svg") center/contain no-repeat;mask:url("assets/icons/max-messenger.svg") center/contain no-repeat}
 .footer-max-icon img{display:none}
 @media(max-width:850px){.lead-form{padding:18px}}
+
+/* 15 Dec: restore original document colours and green hierarchy on light sections */
+.credentials-grid img,
+.certificate-gallery img { filter: none; }
+
+body,
+.approach,
+.formats,
+.faq,
+.credentials { color: var(--ink); }
+
+.hero-title { font-size: clamp(42px, 5vw, 67px); }
