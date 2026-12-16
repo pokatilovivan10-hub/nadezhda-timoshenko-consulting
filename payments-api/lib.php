@@ -12,7 +12,8 @@ function config(): array {
   if (!is_dir($config['storage_dir']) && !mkdir($config['storage_dir'], 0700, true)) fail('payment_storage_unavailable', 503);
   return $config;
 }
-function token(array $fields, string $password): string { $flat=[]; foreach ($fields as $key=>$value) if ($key !== 'Token' && !is_array($value) && $value !== null) $flat[$key]=(string)$value; $flat['Password']=$password; ksort($flat, SORT_STRING); return hash('sha256', implode('', $flat)); }
+function token_scalar(mixed $value): string { if (is_bool($value)) return $value ? 'true' : 'false'; return (string)$value; }
+function token(array $fields, string $password): string { $flat=[]; foreach ($fields as $key=>$value) if ($key !== 'Token' && !is_array($value) && $value !== null) $flat[$key]=token_scalar($value); $flat['Password']=$password; ksort($flat, SORT_STRING); return hash('sha256', implode('', $flat)); }
 function post_tbank(string $method, array $payload): array {
   $ch=curl_init('https://securepay.tinkoff.ru/v2/'.$method);
   curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_HTTPHEADER=>['Content-Type: application/json'],CURLOPT_POSTFIELDS=>json_encode($payload, JSON_UNESCAPED_UNICODE),CURLOPT_TIMEOUT=>20]);
@@ -23,7 +24,8 @@ function post_tbank(string $method, array $payload): array {
 }
 function safe_name(string $value): string { return hash('sha256',$value).'.json'; }
 function read_json(string $path): ?array { if (!is_file($path)) return null; $value=json_decode((string)file_get_contents($path),true); return is_array($value)?$value:null; }
-function write_json(string $path,array $value): void { file_put_contents($path,json_encode($value,JSON_UNESCAPED_UNICODE),LOCK_EX); chmod($path,0600); }
+function write_json(string $path,array $value): void { $tmp=$path.'.'.bin2hex(random_bytes(4)).'.tmp'; file_put_contents($tmp,json_encode($value,JSON_UNESCAPED_UNICODE),LOCK_EX); chmod($tmp,0600); rename($tmp,$path); }
+function lock_open(string $path) { $handle=fopen($path,'c'); if (!$handle || !flock($handle,LOCK_EX)) fail('payment_storage_unavailable',503); return $handle; }
 function same_origin(): void { $origin=$_SERVER['HTTP_ORIGIN']??''; if ($origin !== 'https://nadezdnutri.ru') fail('origin_not_allowed',403); header('Access-Control-Allow-Origin: https://nadezdnutri.ru'); header('Vary: Origin'); }
 function rate_limit(array $config): void {
   $dir=$config['storage_dir'].'/ratelimit'; if (!is_dir($dir)) mkdir($dir,0700,true);
