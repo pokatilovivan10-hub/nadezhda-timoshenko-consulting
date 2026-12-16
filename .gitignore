@@ -1,1 +1,4 @@
 .DS_Store
+# Payment runtime credentials (must never be committed)
+payments-api/.env
+payments-api/config.php
