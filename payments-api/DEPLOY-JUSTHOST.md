@@ -1,12 +1,11 @@
 # Развёртывание в Justhost / DirectAdmin
 
-1. В биллинге Justhost открыть услугу **Elastic hosting #1259903** и нажать **«Панель управления» / «DirectAdmin»**.
-2. В DirectAdmin создать поддомен `payments.nadezdnutri.ru`, включив SSL (Let's Encrypt).
-3. В File Manager открыть `domains/payments.nadezdnutri.ru/public_html/` и загрузить туда `index.php` из этой папки.
-4. За пределами `public_html` создать конфигурацию сервера со значениями `TBANK_TERMINAL_KEY`, `TBANK_PASSWORD`, `TBANK_TAXATION`, `TBANK_TAX`, `TBANK_SUCCESS_URL`, `TBANK_FAIL_URL`. Не загружать её в GitHub.
-5. Добавить значения в PHP environment / `auto_prepend_file` через хостинг. Если в панели такой настройки нет — использовать отдельный недоступный из web-root файл; путь настроим в endpoint после определения домашней директории.
-6. В REG.RU создать `A`-запись `payments` на IP хостинга из DirectAdmin, затем дождаться TLS.
-7. В `consultation-start.html` заменить `window.PAYMENT_API_URL = ""` на `https://payments.nadezdnutri.ru/` и только после HTTP-проверки endpoint публиковать сайт.
-8. Проверка: отправить POST с тестовым e-mail на endpoint. Endpoint создаёт только `Init`, возвращает `PaymentURL`, не вызывает `Confirm`, `Charge` или возврат. Открыть `PaymentURL` без ввода карты.
+1. В DirectAdmin создайте поддомен `payments.nadezdnutri.ru` и включите Let's Encrypt.
+2. В `domains/payments.nadezdnutri.ru/public_html/` загрузите **четыре** файла: `index.php`, `lib.php`, `status.php`, `webhook.php`.
+3. Узнайте имя домашней директории из File Manager (например, `/home/username/`). В ней, **за пределами** `public_html`, создайте каталог `tbank-nadezdnutri-data` с правами 700 и файл `/home/username/tbank-nadezdnutri-config.php` из `tbank-nadezdnutri-config.php.example`.
+4. Заполните в этом private-файле параметры терминала, СНО и ставку налога из Т‑Бизнеса. Файл не загружать в GitHub и не класть в public_html.
+5. В настройках терминала Т‑Бизнеса укажите `NotificationURL`: `https://payments.nadezdnutri.ru/webhook.php`.
+6. После HTTPS-проверки endpoint в `consultation-start.html` задайте `PAYMENT_API_URL=https://payments.nadezdnutri.ru/`, а в `payment-status.html` — `PAYMENT_STATUS_API_URL=https://payments.nadezdnutri.ru/status.php`.
+7. Только затем публикуйте frontend. Проверка выполняется созданием `Init` и открытием `PaymentURL` без ввода карты.
 
-Не угадывать `TBANK_TAXATION` и `TBANK_TAX`: их нужно переписать из настроек терминала/кассы в Т‑Бизнесе.
+Страница `payment-status.html` не утверждает оплату до ответа `GetState=CONFIRMED`.

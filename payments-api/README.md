@@ -1,14 +1,11 @@
 # T-Bank payment endpoint
 
-Deploy `index.php` to a separate HTTPS PHP endpoint, for example `https://payments.nadezdnutri.ru/`.
+Deploy `index.php`, `lib.php`, `status.php`, and `webhook.php` to `payments.nadezdnutri.ru`.
 
-Never commit or put these values under the web root:
+The executable configuration path is fixed in `lib.php`:
+`/home/USERNAME/tbank-nadezdnutri-config.php` (three directories above the `public_html` folder).
+Copy `tbank-nadezdnutri-config.php.example` there, replace `USERNAME`, fill values from T-Business, and set `storage_dir` to a private directory under `/home/USERNAME/`. It must never be under `public_html` or committed.
 
-- `TBANK_TERMINAL_KEY`
-- `TBANK_PASSWORD`
-- `TBANK_TAXATION` — confirm from T-Business (for example, `usn_income`)
-- `TBANK_TAX` — confirm from T-Business (for example, `none`)
-- `TBANK_SUCCESS_URL`
-- `TBANK_FAIL_URL`
+`index.php` accepts only the fixed tariffs, requires an e-mail for the receipt, rate-limits to five requests per minute/IP, disables duplicate browser clicks and returns an existing bank payment link for the same package/e-mail for 15 minutes.
 
-The endpoint sets a receipt for each payment and server-controls tariff, amount and description. It creates an `Init` payment only after a visitor submits a valid receipt e-mail. It does not call `Confirm`, `Charge` or refund methods.
+`payment-status.html` is neutral. It calls `status.php`, which uses the T-Bank `GetState` method; only a `CONFIRMED` status is shown as confirmed. `webhook.php` validates the signed notification and persists its latest status. No `Confirm`, `Charge`, or refund API calls are present.

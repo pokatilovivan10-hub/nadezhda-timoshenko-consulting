@@ -1,0 +1,11 @@
+<?php
+// Save as /home/USERNAME/tbank-nadezdnutri-config.php — never under public_html and never in Git.
+return [
+  'terminal_key' => '',
+  'password' => '',
+  'taxation' => '', // Copy exactly from T-Business, e.g. usn_income.
+  'tax' => '',       // Copy exactly from T-Business, e.g. none.
+  'success_url' => 'https://nadezdnutri.ru/payment-status.html',
+  'fail_url' => 'https://nadezdnutri.ru/payment-status.html',
+  'storage_dir' => '/home/USERNAME/tbank-nadezdnutri-data',
+];
